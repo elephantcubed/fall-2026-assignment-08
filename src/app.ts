@@ -1,4 +1,4 @@
-import express from 'express';
+import express, {type Request} from 'express';
 
 export const app = express();
 
@@ -13,7 +13,7 @@ app.get('/health', function (_, res) {
 // - Accept two query parameters: `a` and `b`
 // - Return JSON: { result: <sum of a and b> }
 // - If either `a` or `b` is missing or not a valid number, return 400: { error: 'Invalid operands' }
-function getOperands(query) {
+function getOperands(query: Request['query']) {
   const {a,b} = query;
 
   if (typeof a !== 'string' || typeof b !== 'string') {
