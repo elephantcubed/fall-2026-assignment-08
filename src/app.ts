@@ -84,7 +84,7 @@ app.get('/api/v1/divide', function (req, res) {
   }
 
   if (operands.a === 0 || operands.b === 0) {
-    return res.status(400).json({ error: 'Cannot divide by zero' });
+    return res.status(400).json({ error: 'Division by zero' });
   }
 
   res.json({ result: operands.a / operands.b });
